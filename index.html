@@ -539,6 +539,16 @@ const envelopeCover = document.getElementById('envelope-cover');
   music.addEventListener('play', syncMusicButton);
   music.addEventListener('pause', syncMusicButton);
   music.addEventListener('ended', syncMusicButton);
+  let resumeMusicOnReturn = false;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      resumeMusicOnReturn = resumeMusicOnReturn || !music.paused;
+      music.pause();
+    } else if (resumeMusicOnReturn) {
+      resumeMusicOnReturn = false;
+      startMusic();
+    }
+  });
   syncMusicButton();
 
 const pageBackground = document.querySelector('.page-background');
